@@ -1,0 +1,7 @@
+{
+  "name": "EcoTrack Manufacturing",
+  "description": "An internal sustainability data collector app for manufacturing departments to report ESG metrics and track Scope 1, 2, and 3 emissions.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
