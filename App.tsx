@@ -177,11 +177,11 @@ const App: React.FC = () => {
 const LoginScreen: React.FC<{ onLogin: (n: string, d: Department, r: UserRole) => void }> = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [dept, setDept] = useState<Department>(Department.PRODUCTION);
-  const [role, setRole] = useState<UserRole>(UserRole.SUBMITTER);
+  const [role, setRole] = useState<UserRole | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || !role) return;
     onLogin(name, dept, role);
   };
 
@@ -226,7 +226,7 @@ const LoginScreen: React.FC<{ onLogin: (n: string, d: Department, r: UserRole) =
             <button
               type="button"
               onClick={() => setRole(UserRole.SUBMITTER)}
-              className={`p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${role === UserRole.SUBMITTER ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-100 hover:border-slate-200'}`}
+              className={`p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${role === UserRole.SUBMITTER ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-100 hover:border-slate-200 text-slate-400'}`}
             >
               <UserIcon className="w-6 h-6" />
               <span className="text-sm font-bold">Submitter</span>
@@ -234,7 +234,7 @@ const LoginScreen: React.FC<{ onLogin: (n: string, d: Department, r: UserRole) =
             <button
               type="button"
               onClick={() => setRole(UserRole.ADMIN)}
-              className={`p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${role === UserRole.ADMIN ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-100 hover:border-slate-200'}`}
+              className={`p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${role === UserRole.ADMIN ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-100 hover:border-slate-200 text-slate-400'}`}
             >
               <LayoutDashboard className="w-6 h-6" />
               <span className="text-sm font-bold">Admin</span>
@@ -243,7 +243,8 @@ const LoginScreen: React.FC<{ onLogin: (n: string, d: Department, r: UserRole) =
 
           <button 
             type="submit"
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-200 transition-all flex items-center justify-center gap-2"
+            disabled={!role}
+            className={`w-full font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 ${role ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}`}
           >
             Enter App
             <ChevronRight className="w-5 h-5" />
